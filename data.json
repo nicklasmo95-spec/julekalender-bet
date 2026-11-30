@@ -1,15 +1,15 @@
 {
  "start": 300,
  "pct": 10,
- "updated": "2026-11-30T11:55:00Z",
+ "updated": "2026-11-30T12:08:33Z",
  "days": {
   "1": {
-   "bet": "Ukraine (K) – England (K): England −1,5",
-   "how": "1. Find kampen: Fodbold → Internationale → Kvinder VM-kvalifikation → Ukraine – England (tirsdag kl. 18.00).\n2. Gå til markedet \"Asiatisk handicap\" og klik på \"England -1,5\".\n3. Står der kun \"Handicap\" (3 udfald), så vælg den linje hvor Ukraine har +1 – altså \"Handicap 1:0\" – og klik på \"England\". Det er præcis samme spil.\n4. Skriv 30 kr. i indsats og tjek at oddset er mindst 1,30. Placér.\n\nDu vinder hvis England vinder med 2 mål eller mere (fx 2-0, 3-1, 5-0). Du taber ved 1-0, uafgjort eller Ukraine-sejr.",
-   "note": "VM-playoff (K), 1. kamp, spilles i Murcia (ingen reel hjemmebane for Ukraine). England slog Ukraine 6-1 og 3-0 i puljen i år. England vil afgøre opgøret før returkampen 5/12. Risiko: Ukraine holder længe på 0-0 og England vinder kun 1-0. Spil kun ved odds ≥ 1,30.",
-   "odds": "1,40",
+   "bet": "Coventry – Ipswich: Over 1,5 mål",
+   "odds": "1,28",
    "pct": "",
-   "result": ""
+   "result": "",
+   "note": "Byttet fra Ukraine–England, som din bookmaker ikke har. Premier League, tirsdag kl. 21.00.\nBegge hold scorer meget og lukker meget ind. Coventry har lukket 18 mål ind mod hold over dem i tabellen.\nModellerne giver 74–85 % for mindst 2 mål. Ipswich scorer i ca. 4 ud af 5 kampe.\nRisiko: en lukket kamp der ender 0-0 eller 1-0.",
+   "how": "1. Find kampen: Fodbold → England → Premier League → Coventry – Ipswich (tirsdag 1. dec. kl. 21.00).\n2. Klik på \"+\" ved kampen for alle markeder og find \"Total mål\" (kan også hedde \"Over/Under\" eller \"Antal mål\").\n3. Find linjen 1,5 og klik på \"Over 1,5\".\n4. Skriv 30 kr. i indsats og tjek at oddset er mindst 1,22. Placér.\n\nDu vinder hvis der bliver scoret 2 mål eller mere i alt – uanset hvem der scorer (fx 1-1, 2-0, 0-2, 3-1). Du taber kun ved 0-0, 1-0 eller 0-1."
   }
  }
 }
