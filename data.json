@@ -1,15 +1,15 @@
 {
  "start": 300,
  "pct": 10,
- "updated": "2026-11-30T12:08:33Z",
+ "updated": "2026-11-30T12:11:36Z",
  "days": {
   "1": {
-   "bet": "Coventry – Ipswich: Over 1,5 mål",
+   "bet": "Coventry – Ipswich: Total over 2",
    "odds": "1,28",
    "pct": "",
    "result": "",
    "note": "Byttet fra Ukraine–England, som din bookmaker ikke har. Premier League, tirsdag kl. 21.00.\nBegge hold scorer meget og lukker meget ind. Coventry har lukket 18 mål ind mod hold over dem i tabellen.\nModellerne giver 74–85 % for mindst 2 mål. Ipswich scorer i ca. 4 ud af 5 kampe.\nRisiko: en lukket kamp der ender 0-0 eller 1-0.",
-   "how": "1. Find kampen: Fodbold → England → Premier League → Coventry – Ipswich (tirsdag 1. dec. kl. 21.00).\n2. Klik på \"+\" ved kampen for alle markeder og find \"Total mål\" (kan også hedde \"Over/Under\" eller \"Antal mål\").\n3. Find linjen 1,5 og klik på \"Over 1,5\".\n4. Skriv 30 kr. i indsats og tjek at oddset er mindst 1,22. Placér.\n\nDu vinder hvis der bliver scoret 2 mål eller mere i alt – uanset hvem der scorer (fx 1-1, 2-0, 0-2, 3-1). Du taber kun ved 0-0, 1-0 eller 0-1."
+   "how": "1. Find kampen: Fodbold → England → Premier League → Coventry – Ipswich.\n2. Gå til markedet \"Total\" (tabellen med over/under).\n3. Klik på \"over\" ud for linjen 2 (odds ca. 1,28).\n4. Skriv 30 kr. i indsats og placér. Tag kun spillet hvis oddset er mindst 1,22.\n\nSådan afgøres det:\n• 3 mål eller flere (fx 2-1, 3-0, 2-2): du VINDER (38,40 kr. udbetalt).\n• Præcis 2 mål (fx 1-1, 2-0, 0-2): du får dine 30 kr. TILBAGE.\n• 0 eller 1 mål (0-0, 1-0, 0-1): du TABER."
   }
  }
 }
