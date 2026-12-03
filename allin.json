@@ -1,15 +1,15 @@
 {
  "start": 100,
  "pct": 100,
- "updated": "2026-12-03T11:52:23Z",
+ "updated": "2026-12-03T11:59:54Z",
  "days": {
   "3": {
    "bet": "Tottenham – Fulham: Tottenham vinder (1x2)",
-   "odds": "1,85",
+   "odds": "1,71",
    "pct": "",
    "result": "",
    "note": "Premier League, torsdag kl. 21.00 på Tottenhams hjemmebane.\nModellerne giver Tottenham 54 % (Dimers) og 53 % (BetClan); Polymarket giver Fulham kun ca. 23 %.\nTottenham har vundet 4 af de seneste 5 i ligaen. Fulham har kun 2 udesejre i 7 forsøg.\nSammenlignet med: Miami + Portland i NBA (ca. 63 %, men kun odds ca. 1,6) og Cleveland ude i Chicago (59 %, odds ca. 1,7).\nRisiko: uafgjort (ca. 25 %) – så er challengen slut.",
-   "how": "1) Fodbold → England → Premier League → Tottenham – Fulham (torsdag 3. dec. kl. 21.00).\n2) Marked \"1x2\" → klik på \"Tottenham\" (odds ca. 1,85).\n3) Skriv 100 kr. i indsats og tjek at oddset er mindst 1,75. Placér.\n\nSådan afgøres det:\n• VINDER: Tottenham vinder kampen, uanset cifre (fx 1-0, 2-1, 3-2). Du får ca. 185 kr. udbetalt – det er din nye pot til i morgen.\n• TABER: uafgjort (fx 1-1) eller Fulham vinder. Potten er væk, og all-in-challengen er slut."
+   "how": "1) Fodbold → England → Premier League → Tottenham – Fulham (torsdag 3. dec. kl. 21.00).\n2) Marked \"1x2\" → klik på \"Tottenham\" (odds 1,71 på Stake).\n3) Skriv 100 kr. i indsats og placér.\n\nSådan afgøres det:\n• VINDER: Tottenham vinder kampen, uanset cifre (fx 1-0, 2-1, 3-2). Du får 171 kr. udbetalt – det er din nye pot til i morgen.\n• TABER: uafgjort (fx 1-1) eller Fulham vinder. Potten er væk, og all-in-challengen er slut."
   }
  }
 }
