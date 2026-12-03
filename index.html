@@ -70,6 +70,10 @@ details{margin-top:28px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cal{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .bet{grid-column:1/-1}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c6150;background:transparent;color:#cfe2da;font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--snow);color:var(--pine);border-color:var(--snow)}
+.door.dead{opacity:.3}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -78,8 +82,9 @@ details{margin-top:28px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <section class="band hero">
  <div class="wrap">
   <div>
-   <h1>Julekalender-betting</h1>
-   <p class="sub">1.–24. december · ét bet om dagen</p>
+   <nav class="tabs" role="tablist"><button type="button" role="tab" data-m="main">Julekalender · 300 kr.</button><button type="button" role="tab" data-m="allin">All-in · 100 kr.</button></nav>
+   <h1 id="hTitle">Julekalender-betting</h1>
+   <p class="sub" id="hSub">1.–24. december · ét bet om dagen</p>
    <div class="big" id="bank">300<small>kr.</small></div>
    <div class="delta" id="delta">±0 kr. siden start</div>
    <div class="stats" id="stats"></div>
@@ -93,8 +98,14 @@ details{margin-top:28px}summary{cursor:pointer;font-weight:600;min-height:44px;d
  <div class="wrap">
   <div style="max-width:760px;margin-bottom:32px">
    <h3>Sådan virker det</h3>
+   <div id="aboutMain">
    <p style="margin:0 0 10px">Nicklas starter med 300 kr. og spiller ét bet hver dag fra 1. til 24. december – kun for sjov. Hver morgen åbnes dagens låge med et nyt forslag: kampen, oddset og en kort analyse af form, skader og motivation.</p>
-   <p style="margin:0 0 10px">Indsatsen er altid 10 % af den aktuelle bankroll. Vinder vi, vokser næste dags indsats; taber vi, bliver den mindre – så pengene holder hele december. Ingen vilde langskud, kun realistiske bud.</p>
+   <p style="margin:0 0 10px">Hver dag vælges kampen med størst chance for at vinde. Indsatsen er en fast procentdel af den aktuelle bankroll (pt. 20 %). Vinder vi, vokser næste dags indsats; taber vi, bliver den mindre – så pengene holder hele december.</p>
+   </div>
+   <div id="aboutAllin" style="display:none">
+   <p style="margin:0 0 10px">Den vilde version: 100 kr. og hele beløbet på ét bet hver dag, til odds omkring 2,0. Hver sejr fordobler potten – 10 sejre i træk giver ca. 100.000 kr.</p>
+   <p style="margin:0 0 10px">Ét tab, og challengen er slut for december. Med odds 2,0 er chancen for at vinde hvert bet omkring 50 %, så de fleste forløb slutter inden for få dage. Det er ren underholdning.</p>
+   </div>
    <p class="muted" style="margin:0">Guld låge = vundet · rød = tabt · hvid kant = dagens bet. Tryk på en låge for at se spillet. Siden opdateres hver morgen.</p>
   </div>
   <div class="slip" id="slip">
@@ -145,68 +156,79 @@ details{margin-top:28px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 {
 const $=id=>document.getElementById(id);
 const DAYS=['søn','man','tir','ons','tor','fre','lør'];
-let S={start:300,pct:10,days:{}};
-let sel=null,ref=null,saveT=null,canWrite=true;
+const MODES={
+ main:{path:'challenge/state',file:'data.json',title:'Julekalender-betting',sub:'1.–24. december · ét bet om dagen',start:300,pct:20},
+ allin:{path:'allin/state',file:'allin.json',title:'All-in fra 100 kr.',sub:'Alt på ét bet om dagen · odds omkring 2,0 · ét tab = slut',start:100,pct:100}
+};
+let mode=location.hash==='#allin'?'allin':'main';
+const ST={main:{start:300,pct:20,days:{}},allin:{start:100,pct:100,days:{}}};
+let S=ST[mode];
+let sel=null,saveT=null,canWrite=true;const refs={};
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:null};
 const kr=n=>n.toLocaleString('da-DK',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' kr.';
 const day=d=>S.days[d]||{};
+const M=()=>MODES[mode];
 
 function compute(){
-  let bank=num(S.start)??300;const out=[];
+  let bank=num(S.start)??M().start;const out=[];
   for(let d=1;d<=24;d++){
-    const x=day(d),pct=num(x.pct)??num(S.pct)??10,odds=num(x.odds);
-    const before=bank,stake=Math.max(0,Math.min(bank,Math.round(bank*pct/100)));
+    const x=day(d),pct=mode==='allin'?100:(num(x.pct)??num(S.pct)??M().pct),odds=num(x.odds);
+    const before=bank,stake=mode==='allin'?bank:Math.max(0,Math.min(bank,Math.round(bank*pct/100)));
     let after=bank;
     if(x.result==='won'&&odds)after=bank+stake*(odds-1);
     else if(x.result==='lost')after=bank-stake;
     after=Math.round(after*100)/100;bank=after;
-    out.push({d,before,stake,pct,odds,after,result:x.result||'',bet:x.bet||''});
+    out.push({d,before,stake,pct,odds,after,result:x.result||'',bet:x.bet||'',dead:before<=0});
   }
   return out;
 }
 
 function render(){
-  const R=compute(),start=num(S.start)??300;
-  const settled=R.filter(r=>r.result);
-  const bank=settled.length?settled[settled.length-1].after:start;
+  const R=compute(),start=num(S.start)??M().start;
   const cur=R.reduce((b,r)=>r.result?r.after:b,start);
-  const next=R.find(r=>!r.result);
-  if(sel===null)sel=next?next.d:24;
+  const busted=mode==='allin'&&R.some(r=>r.result==='lost');
+  const next=busted?null:R.find(r=>!r.result&&!r.dead);
+  if(sel===null)sel=next?next.d:(R.filter(r=>r.result).pop()?.d||1);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
+  $('hTitle').textContent=M().title;$('hSub').textContent=M().sub;
+  $('aboutMain').style.display=mode==='main'?'':'none';$('aboutAllin').style.display=mode==='allin'?'':'none';
   $('bank').innerHTML='';$('bank').append(cur.toLocaleString('da-DK',{maximumFractionDigits:2}));
   const sm=document.createElement('small');sm.textContent='kr.';$('bank').append(sm);
   const diff=Math.round((cur-start)*100)/100;
-  $('delta').textContent=(diff>0?'+':diff<0?'−':'±')+kr(Math.abs(diff))+' siden start';
-  $('delta').className='delta '+(diff>0?'up':diff<0?'down':'');
+  $('delta').textContent=busted?'Challengen er slut – tabt på dag '+R.find(r=>r.result==='lost').d:(diff>0?'+':diff<0?'−':'±')+kr(Math.abs(diff))+' siden start';
+  $('delta').className='delta '+(busted?'down':diff>0?'up':diff<0?'down':'');
   const w=R.filter(r=>r.result==='won').length,l=R.filter(r=>r.result==='lost').length,v=R.filter(r=>r.result==='void').length;
   const staked=R.filter(r=>r.result==='won'||r.result==='lost').reduce((a,r)=>a+r.stake,0);
   const roi=staked?((cur-start)/staked*100):0;
+  const st=mode==='allin'
+   ?[['Sejre i træk',w],['Annulleret',v],['Næste gevinst ved odds 2',busted?'–':kr(Math.round(cur*2))]]
+   :[['Vundet',w],['Tabt',l],['Annulleret',v],['Hitrate',(w+l)?Math.round(w/(w+l)*100)+' %':'–'],['ROI',staked?(roi>0?'+':'')+roi.toFixed(1).replace('.',',')+' %':'–']];
   $('stats').innerHTML='';
-  [['Vundet',w],['Tabt',l],['Annulleret',v],['Hitrate',(w+l)?Math.round(w/(w+l)*100)+' %':'–'],['ROI',staked?(roi>0?'+':'')+roi.toFixed(1).replace('.',',')+' %':'–']]
-   .forEach(([k,val])=>{const s=document.createElement('span');s.append(k+' ');const b=document.createElement('b');b.textContent=val;s.append(b);$('stats').append(s)});
-  // calendar
+  st.forEach(([k,val])=>{const s=document.createElement('span');s.append(k+' ');const b=document.createElement('b');b.textContent=val;s.append(b);$('stats').append(s)});
   const cal=$('cal');cal.innerHTML='';
   R.forEach(r=>{
     const b=document.createElement('button');b.type='button';
-    b.className='door '+(r.result||'')+(next&&r.d===next.d?' next':'')+(r.d===sel?' sel':'')+(!r.result&&next&&r.d>next.d?' future':'');
+    const dead=mode==='allin'&&!r.result&&(busted||r.dead);
+    b.className='door '+(r.result||'')+(next&&r.d===next.d?' next':'')+(r.d===sel?' sel':'')+(!r.result&&next&&r.d>next.d?' future':'')+(dead?' dead':'');
     const t=document.createElement('span');t.textContent=r.d;
     const s=document.createElement('span');s.className='r';
     s.textContent=r.result==='won'?'+'+kr(Math.round(r.stake*(r.odds-1)*100)/100):r.result==='lost'?'−'+kr(r.stake):r.result==='void'?'Annulleret':(r.bet?'Klar':'');
     b.append(t,s);b.setAttribute('aria-label','Dag '+r.d+(r.result?', '+r.result:''));
     b.onclick=()=>{sel=r.d;render()};cal.append(b);
   });
-  // slip
   const r=R[sel-1],x=day(sel),dt=new Date(2026,11,sel);
   $('sTitle').textContent='Dag '+sel;
-  $('sDate').textContent=DAYS[dt.getDay()]+'dag '+sel+'. december'+(next&&sel>next.d?' · indsats beregnes, når de forrige dage er afgjort':'');
+  $('sDate').textContent=DAYS[dt.getDay()]+'dag '+sel+'. december'+(mode==='allin'&&!r.result&&(busted||r.dead)?' · challengen er slut':(next&&sel>next.d?' · indsats beregnes, når de forrige dage er afgjort':''));
   for(const [id,k] of [['fBet','bet'],['fOdds','odds'],['fPct','pct']]){const el=$(id);if(document.activeElement!==el)el.value=x[k]??''}
+  $('fPct').parentElement.style.display=mode==='allin'?'none':'';
+  $('fDef').parentElement.style.display=mode==='allin'?'none':'';
   $('sHowT').textContent=x.how||'';$('sHow').style.display=x.how?'block':'none';
   $('sNote').textContent=x.note||'';$('sNote').style.display=x.note?'block':'none';
-  $('fPct').placeholder=String(S.pct??10);
+  $('fPct').placeholder=String(S.pct??M().pct);
   $('cBank').textContent=kr(r.before);
-  $('cStake').textContent=kr(r.stake)+' ('+String(r.pct).replace('.',',')+' %)';
+  $('cStake').textContent=kr(r.stake)+(mode==='allin'?' (all-in)':' ('+String(r.pct).replace('.',',')+' %)');
   $('cPay').textContent=r.odds?kr(Math.round(r.stake*r.odds*100)/100):'–';
   document.querySelectorAll('.btns .btn').forEach(b=>b.classList.toggle('on',(x.result||'')===b.dataset.r));
-  // ledger
   const tb=$('rows');tb.innerHTML='';
   R.filter(q=>q.result||q.bet).forEach(q=>{
     const tr=document.createElement('tr');
@@ -214,15 +236,19 @@ function render(){
     cells.forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;if(c)td.className=c;tr.append(td)});
     tb.append(tr);
   });
-  if(!tb.children.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='muted';td.textContent='Ingen bets endnu – åbn låge 1 og skriv dagens spil ind.';tr.append(td);tb.append(tr)}
+  if(!tb.children.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='muted';td.textContent='Ingen bets endnu – dagens bet kommer om morgenen.';tr.append(td);tb.append(tr)}
   if(document.activeElement!==$('fStart'))$('fStart').value=S.start;
   if(document.activeElement!==$('fDef'))$('fDef').value=S.pct;
 }
 
+function setMode(m){mode=m;S=ST[m];sel=null;try{history.replaceState(null,'',m==='allin'?'#allin':location.pathname+location.search)}catch(e){}render()}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+addEventListener('hashchange',()=>setMode(location.hash==='#allin'?'allin':'main'));
+
 function local(){}
 function save(now){
-  local();clearTimeout(saveT);
-  const go=async()=>{if(!ref||!canWrite)return;try{await ref.set(JSON.parse(JSON.stringify(S)));$('status').textContent='Gemt'}catch(e){if(e&&e.code==='invalid_argument'){canWrite=false;$('status').textContent='Du kan kun se denne side – ændringer gemmes ikke.'}else $('status').textContent='Kunne ikke gemme – prøv igen.'}};
+  local();clearTimeout(saveT);const m=mode,data=JSON.parse(JSON.stringify(ST[m]));
+  const go=async()=>{const ref=refs[m];if(!ref||!canWrite)return;try{await ref.set(data);$('status').textContent='Gemt'}catch(e){if(e&&e.code==='invalid_argument'){canWrite=false;$('status').textContent='Du kan kun se denne side – ændringer gemmes ikke.'}else $('status').textContent='Kunne ikke gemme – prøv igen.'}};
   if(now)go();else saveT=setTimeout(go,700);
 }
 function setDay(k,v,now){S.days[sel]={...day(sel),[k]:v};render();save(now)}
@@ -232,21 +258,23 @@ $('fOdds').addEventListener('input',e=>setDay('odds',e.target.value));
 $('fPct').addEventListener('input',e=>setDay('pct',e.target.value));
 document.querySelectorAll('.btns .btn').forEach(b=>b.addEventListener('click',()=>{
   setDay('result',b.dataset.r,true);
-  if(b.dataset.r){const n=compute().find(r=>!r.result);if(n){sel=n.d;render()}}
+  if(b.dataset.r){const n=compute().find(r=>!r.result&&!r.dead);if(n){sel=n.d;render()}}
 }));
-$('fStart').addEventListener('input',e=>{S.start=num(e.target.value)??300;render();save()});
-$('fDef').addEventListener('input',e=>{S.pct=num(e.target.value)??10;render();save()});
+$('fStart').addEventListener('input',e=>{S.start=num(e.target.value)??M().start;render();save()});
+$('fDef').addEventListener('input',e=>{S.pct=num(e.target.value)??M().pct;render();save()});
 
 canWrite=false;
-document.querySelectorAll('#slip input').forEach(i=>i.readOnly=true);
+document.querySelectorAll('#slip input').forEach(i=>{i.readOnly=true});
 document.querySelector('.btns').style.display='none';
 document.querySelector('details').style.display='none';
 document.querySelectorAll('#slip .grid input').forEach(i=>{i.style.border='0';i.style.padding='4px 0';i.style.background='transparent';i.style.fontWeight='600'});
 render();
-fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  S={start:d.start??300,pct:d.pct??10,days:d.days||{}};sel=null;render();
-  $('status').textContent=d.updated?'Opdateret '+new Date(d.updated).toLocaleString('da-DK',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
-}).catch(()=>{$('status').textContent='Kunne ikke hente data.'});
+let upd=null;
+Promise.all(['main','allin'].map(m=>fetch(MODES[m].file+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+  if(d){ST[m]={start:d.start??MODES[m].start,pct:d.pct??MODES[m].pct,days:d.days||{}};if(d.updated&&(!upd||d.updated>upd))upd=d.updated}
+}))).then(()=>{S=ST[mode];sel=null;render();
+  $('status').textContent=upd?'Opdateret '+new Date(upd).toLocaleString('da-DK',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+});
 }
 </script>
 </body>

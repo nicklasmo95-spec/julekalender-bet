@@ -1,15 +1,31 @@
 {
- "start": 300,
- "pct": 10,
- "updated": "2026-11-30T12:11:36Z",
  "days": {
   "1": {
    "bet": "Coventry – Ipswich: Total over 2",
-   "odds": "1,28",
-   "pct": "",
-   "result": "",
+   "how": "1. Find kampen: Fodbold → England → Premier League → Coventry – Ipswich.\n2. Gå til markedet \"Total\" (tabellen med over/under).\n3. Klik på \"over\" ud for linjen 2 (odds ca. 1,28).\n4. Skriv 30 kr. i indsats og placér. Tag kun spillet hvis oddset er mindst 1,22.\n\nSådan afgøres det:\n• 3 mål eller flere (fx 2-1, 3-0, 2-2): du VINDER (38,40 kr. udbetalt).\n• Præcis 2 mål (fx 1-1, 2-0, 0-2): du får dine 30 kr. TILBAGE.\n• 0 eller 1 mål (0-0, 1-0, 0-1): du TABER.",
    "note": "Byttet fra Ukraine–England, som din bookmaker ikke har. Premier League, tirsdag kl. 21.00.\nBegge hold scorer meget og lukker meget ind. Coventry har lukket 18 mål ind mod hold over dem i tabellen.\nModellerne giver 74–85 % for mindst 2 mål. Ipswich scorer i ca. 4 ud af 5 kampe.\nRisiko: en lukket kamp der ender 0-0 eller 1-0.",
-   "how": "1. Find kampen: Fodbold → England → Premier League → Coventry – Ipswich.\n2. Gå til markedet \"Total\" (tabellen med over/under).\n3. Klik på \"over\" ud for linjen 2 (odds ca. 1,28).\n4. Skriv 30 kr. i indsats og placér. Tag kun spillet hvis oddset er mindst 1,22.\n\nSådan afgøres det:\n• 3 mål eller flere (fx 2-1, 3-0, 2-2): du VINDER (38,40 kr. udbetalt).\n• Præcis 2 mål (fx 1-1, 2-0, 0-2): du får dine 30 kr. TILBAGE.\n• 0 eller 1 mål (0-0, 1-0, 0-1): du TABER."
+   "odds": "1,28",
+   "pct": "10",
+   "result": "void"
+  },
+  "2": {
+   "bet": "Liverpool – Sunderland: Liverpool vinder (1x2)",
+   "how": "1) Fodbold → England → Premier League → Liverpool – Sunderland (onsdag kl. 20.30 dansk tid).\n2) Marked \"1x2\" → klik på \"Liverpool\" (odds ca. 1,33).\n3) Skriv 30 kr. i indsats og tjek at oddset er mindst 1,25. Placér.\n\nSådan afgøres det:\n• VINDER: Liverpool vinder kampen, uanset cifre (fx 1-0, 2-1, 4-0). Du får ca. 39,90 kr. udbetalt (9,90 kr. i gevinst).\n• TABER: uafgjort (fx 0-0, 1-1) eller Sunderland vinder (fx 0-1). Ingen penge tilbage.\n\nBackup hvis kampen ikke findes på Stake:\n1) Basketball → USA → NBA → New Orleans Pelicans – Los Angeles Lakers (natten til torsdag kl. 02.00 dansk tid).\n2) Marked \"Vinder\" (inkl. forlænget spilletid) → klik på \"Los Angeles Lakers\" (odds ca. 1,28).\n3) Skriv 30 kr. i indsats og tjek at oddset er mindst 1,20. Placér.\nSådan afgøres det:\n• VINDER: Lakers vinder kampen (overtid tæller med).\n• TABER: Pelicans vinder.",
+   "note": "Premier League, onsdag kl. 20.30 på Anfield. Liverpool er nr. 4, Sunderland nr. 18 med kun 2 mål scoret i de sidste 5 kampe.\nMarkederne (Kalshi/Polymarket/sportsdata) giver Liverpool 74–75 % for at vinde. Min vurdering: ca. 75 %.\nTæt på: Man City – Leeds Dobbeltchance 1X (ca. 79 %, men odds kun ca. 1,20 og City i dårlig form mod et Leeds i god form) og Chelsea – Palace 1X (ca. 80 %, men odds 1,17 – under grænsen).\nRisiko: uafgjort (ca. 16 %) – Sunderland spiller lukket, alle deres sidste 5 kampe havde under 3 mål.",
+   "odds": "1,26",
+   "pct": "13,2",
+   "result": "won"
+  },
+  "3": {
+   "bet": "Miami Heat – Washington Wizards: Miami vinder (inkl. overtid)",
+   "how": "1) Basketball → USA → NBA → Miami Heat – Washington Wizards (natten til fredag kl. 01.30 dansk tid).\n2) Marked \"Vinder\" (inkl. forlænget spilletid) → klik på \"Miami Heat\" (odds ca. 1,24).\n3) Skriv 31 kr. i indsats, og tjek at oddset er mindst 1,20. Placér.\n\nSådan afgøres det:\n• VINDER: Miami vinder kampen. Forlænget spilletid tæller med, og cifrene er ligegyldige (fx 115-104 eller 101-100). Du får ca. 38,44 kr. udbetalt (7,44 kr. i gevinst).\n• TABER: Washington vinder. Du får ingen penge tilbage.\n\nBackup hvis kampen ikke findes på Stake:\n1) Basketball → USA → NBA → Portland Trail Blazers – Utah Jazz (natten til fredag kl. 04.00 dansk tid).\n2) Marked \"Vinder\" (inkl. forlænget spilletid) → klik på \"Portland Trail Blazers\" (odds ca. 1,28).\n3) Skriv 31 kr. i indsats, og tjek at oddset er mindst 1,20. Placér.\nSådan afgøres det:\n• VINDER: Portland vinder kampen (overtid tæller med).\n• TABER: Utah vinder.",
+   "note": "NBA, natten til fredag kl. 01.30 på Miamis hjemmebane. Miami står 13-7 og har vundet 9 af de sidste 10. Washington står 7-14, har tabt 3 i træk og mangler 4 spillere (bl.a. Okpara, der er karantæneramt).\nOdds ca. 1,24 (-407) = ca. 80 % i markedet, og sportsdata-modellen siger 80,6 %. Min vurdering: ca. 80 %. Der er ingen uafgjort-risiko i basketball.\nTæt på: Portland – Utah, Portland vinder (ca. 78 %, odds ca. 1,28), og Tottenham – Fulham 1X (ca. 79 %, men odds 1,17 er under grænsen).\nRisiko: en kold skydeaften. Washington har vundet 3 af sine sidste 10 kampe.",
+   "odds": "1,20",
+   "pct": "16",
+   "result": ""
   }
- }
+ },
+ "pct": 20,
+ "start": 300,
+ "updated": "2026-12-03T11:52:23Z"
 }
